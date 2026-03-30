@@ -1,0 +1,191 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+    min-height: 100vh;
+}
+
+#root {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 50px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(33, 150, 243, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    color: #1565c0;
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.score-board {
+    background: linear-gradient(135deg, #1976d2, #2196f3);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.score-label {
+    font-size: 1.2rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.score-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.game-board {
+    position: relative;
+    background: #f5f5f5;
+    border: 4px solid #1976d2;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15), inset 0 0 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.snake-segment {
+    position: absolute;
+    background: linear-gradient(145deg, #4caf50, #2e7d32);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: all 0.05s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.snake-head {
+    background: linear-gradient(145deg, #66bb6a, #43a047);
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 15px rgba(76, 175, 80, 0.5);
+    z-index: 2;
+}
+
+.food {
+    position: absolute;
+    background: radial-gradient(circle at 30% 30%, #ff7043, #f4511e);
+    border-radius: 50%;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 112, 67, 0.6), inset -2px -2px 5px rgba(0, 0, 0, 0.2);
+    animation: pulse 1s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    backdrop-filter: blur(5px);
+}
+
+.message {
+    text-align: center;
+    color: #333;
+    padding: 40px 50px;
+    background: white;
+    border: 3px solid #2196f3;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(33, 150, 243, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.message h2 {
+    color: #d32f2f;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.message p {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.message .hint {
+    color: #2196f3;
+    font-size: 1rem;
+    margin-top: 20px;
+    font-weight: 500;
+    padding: 10px 20px;
+    background: #e3f2fd;
+    border-radius: 25px;
+    display: inline-block;
+}
+
+.controls {
+    margin-top: 25px;
+    color: #666;
+    font-size: 1rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 15px 30px;
+    border-radius: 10px;
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.controls p {
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.key {
+    display: inline-block;
+    padding: 5px 12px;
+    background: linear-gradient(145deg, #f5f5f5, #e0e0e0);
+    border: 1px solid #bdbdbd;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #424242;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
